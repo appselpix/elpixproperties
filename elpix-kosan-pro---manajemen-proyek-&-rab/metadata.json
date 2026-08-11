@@ -1,0 +1,6 @@
+{
+  "name": "PT Elpix Global Vision",
+  "description": "Aplikasi manajemen proyek konstruksi & kosan PT Elpix Global Vision untuk pengawas lapangan dengan fitur input RAB, laporan harian progres, dokumentasi foto real-time, edit/hapus data, dan analisis AI.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

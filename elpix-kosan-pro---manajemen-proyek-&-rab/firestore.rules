@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
+    // Projects collection
+    match /projects/{projectId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // RAB Items collection
+    match /rabItems/{itemId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // Daily Reports collection
+    match /dailyReports/{reportId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // Photos collection
+    match /photos/{photoId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // Opname Jasa collection
+    match /opnameJasa/{recordId} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}

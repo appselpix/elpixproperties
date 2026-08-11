@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile document in Firestore linked to Firebase Auth UID",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "position": { "type": "string" },
+        "role": { "type": "string", "enum": ["Administrator", "Supervisor", "Viewer"] },
+        "photoUrl": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "assignedProjects": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["fullName", "username", "email", "role", "isActive"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Construction project document",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "location": { "type": "string" },
+        "roomCount": { "type": "number" },
+        "supervisorName": { "type": "string" },
+        "startDate": { "type": "string" },
+        "targetEndDate": { "type": "string" },
+        "status": { "type": "string" },
+        "totalBudget": { "type": "number" },
+        "actualSpent": { "type": "number" },
+        "physicalProgress": { "type": "number" },
+        "description": { "type": "string" },
+        "coverImage": { "type": "string" }
+      },
+      "required": ["name", "code", "location", "status"]
+    },
+    "RabItem": {
+      "title": "RabItem",
+      "description": "RAB Item document",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "category": { "type": "string" },
+        "itemName": { "type": "string" },
+        "roomScope": { "type": "string" },
+        "volume": { "type": "number" },
+        "unit": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "actualSpent": { "type": "number" },
+        "progressPercentage": { "type": "number" },
+        "status": { "type": "string" },
+        "notes": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["projectId", "category", "itemName", "totalPrice"]
+    },
+    "DailyReport": {
+      "title": "DailyReport",
+      "description": "Daily field report document",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "date": { "type": "string" },
+        "supervisorName": { "type": "string" },
+        "weather": { "type": "string" },
+        "workerCount": { "type": "number" },
+        "workSummary": { "type": "string" },
+        "obstacles": { "type": "string" },
+        "tomorrowPlan": { "type": "string" },
+        "photoIds": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["projectId", "date", "supervisorName"]
+    },
+    "PhotoDocumentation": {
+      "title": "PhotoDocumentation",
+      "description": "Photo documentation document stored in Firestore with Firebase Storage URL",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "reportId": { "type": "string" },
+        "rabItemId": { "type": "string" },
+        "title": { "type": "string" },
+        "roomLocation": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "supervisorName": { "type": "string" },
+        "category": { "type": "string" },
+        "notes": { "type": "string" },
+        "isRealtimeCapture": { "type": "boolean" }
+      },
+      "required": ["projectId", "title", "imageUrl"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles collection"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Projects collection"
+    },
+    "/rabItems/{itemId}": {
+      "schema": "RabItem",
+      "description": "RAB items collection"
+    },
+    "/dailyReports/{reportId}": {
+      "schema": "DailyReport",
+      "description": "Daily reports collection"
+    },
+    "/photos/{photoId}": {
+      "schema": "PhotoDocumentation",
+      "description": "Photo documentations collection"
+    }
+  }
+}
